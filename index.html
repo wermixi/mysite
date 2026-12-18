@@ -3,23 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Мои работы</title>
+  <title>Мои работы — МДК 06.03 и МДК 06.02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="header">
-    <h1>Мои работы</h1>
-    <p class="subtitle">Учебные работы по предметам</p>
+    <div class="header-inner">
+      <div class="header-top">
+        <span class="badge">Учебный архив</span>
+        <button id="themeToggle" class="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+      <h1>Мои работы</h1>
+      <p class="subtitle">Материалы по предметам <strong>МДК 06.03</strong> и <strong>МДК 06.02</strong></p>
+      <div class="stats" id="stats"></div>
+    </div>
   </header>
 
   <main class="container">
-    <div class="controls">
+    <div class="toolbar">
       <div class="tabs" id="tabs"></div>
-      <input type="search" id="search" class="search" placeholder="Поиск по названию или описанию…" autocomplete="off">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input type="search" id="search" class="search" placeholder="Поиск работы…" autocomplete="off">
+      </div>
     </div>
 
     <div class="works" id="works"></div>
-    <p class="empty" id="empty" hidden>Ничего не найдено</p>
+
+    <div class="empty" id="empty" hidden>
+      <div class="empty-icon">🔍</div>
+      <p class="empty-title">Ничего не найдено</p>
+      <p class="empty-sub">Попробуйте изменить запрос или выбрать другой раздел</p>
+      <button class="reset-btn" id="resetBtn">Сбросить фильтры</button>
+    </div>
   </main>
 
   <footer class="footer">
