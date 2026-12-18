@@ -7,7 +7,6 @@ const resetBtn = document.getElementById('resetBtn');
 const themeToggle = document.getElementById('themeToggle');
 const themeIcon = document.getElementById('themeIcon');
 
-// Элементы просмотрщика
 const viewerOverlay = document.getElementById('viewerOverlay');
 const viewerSubject = document.getElementById('viewerSubject');
 const viewerTitle = document.getElementById('viewerTitle');
@@ -109,16 +108,21 @@ function renderTabs() {
   SUBJECTS.forEach(s => tabsEl.appendChild(makeTab(s.id, s.name)));
 }
 
-// ─── Просмотр документа прямо на сайте ───
+// ─── URL файла с правильным кодированием ───
+function getFileUrl(path) {
+  return new URL(path, window.location.href).href;
+}
+
+// ─── Просмотр документа на сайте ───
 function openViewer(work) {
   const subjectObj = SUBJECTS.find(s => s.id === work.subject);
   const subjectName = subjectObj ? subjectObj.name : work.subject;
-  const encodedPath = encodeURI(work.file);
+  const fullUrl = getFileUrl(work.file);
 
   viewerSubject.textContent = subjectName;
   viewerTitle.textContent = work.title;
-  viewerOriginal.href = encodedPath;
-  viewerFallbackLink.href = encodedPath;
+  viewerOriginal.href = fullUrl;
+  viewerFallbackLink.href = fullUrl;
 
   viewerLoading.hidden = false;
   viewerContent.hidden = true;
@@ -130,19 +134,21 @@ function openViewer(work) {
 
   const ext = (work.file.split('.').pop() || '').toLowerCase();
 
+  // PDF — нативно через iframe
   if (ext === 'pdf') {
     viewerLoading.hidden = true;
     viewerContent.hidden = false;
     const iframe = document.createElement('iframe');
     iframe.className = 'pdf-frame';
-    iframe.src = encodedPath;
+    iframe.src = fullUrl;
     iframe.title = work.title;
     viewerContent.appendChild(iframe);
     return;
   }
 
+  // DOCX — сначала docx-preview, при неудаче — Office Online
   if (ext === 'docx' && window.docx && typeof window.docx.renderAsync === 'function') {
-    fetch(encodedPath)
+    fetch(fullUrl)
       .then(res => {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.arrayBuffer();
@@ -163,16 +169,26 @@ function openViewer(work) {
         viewerLoading.hidden = true;
         viewerContent.hidden = false;
       })
-      .catch(() => {
-        viewerLoading.hidden = true;
-        viewerError.hidden = false;
+      .catch(err => {
+        console.warn('docx-preview failed, fallback to Office viewer:', err);
+        showOfficeFallback(fullUrl, work.title);
       });
     return;
   }
 
-  // Для старых .doc или иных форматов — показываем кнопку открытия
+  // Фоллбэк для .doc и остальных форматов
+  showOfficeFallback(fullUrl, work.title);
+}
+
+function showOfficeFallback(fullUrl, title) {
   viewerLoading.hidden = true;
-  viewerError.hidden = false;
+  viewerContent.hidden = false;
+  viewerContent.innerHTML = '';
+  const iframe = document.createElement('iframe');
+  iframe.className = 'pdf-frame';
+  iframe.src = 'https://view.officeapps.live.com/op/embed.aspx?src=' + encodeURIComponent(fullUrl);
+  iframe.title = title;
+  viewerContent.appendChild(iframe);
 }
 
 function closeViewer() {
@@ -218,10 +234,9 @@ function renderWorks() {
     const card = document.createElement('a');
     card.className = 'work';
     card.dataset.subject = w.subject;
-    card.href = encodeURI(w.file);
+    card.href = getFileUrl(w.file);
     card.style.animationDelay = `${Math.min(i * 30, 210)}ms`;
 
-    // Перехватываем клик — открываем на сайте
     card.addEventListener('click', (e) => {
       e.preventDefault();
       openViewer(w);
