@@ -6,38 +6,64 @@
   <title>Мои работы — МДК 06.03 и МДК 06.02</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <div class="header-top">
-        <span class="badge">Учебный архив</span>
-        <button id="themeToggle" class="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+  <!-- Верхняя липкая панель -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">МР</div>
+        <div class="brand-text">
+          <span class="brand-title">Мои работы</span>
+          <span class="brand-sub">Учебный архив</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="count-badge" id="totalBadge">0 работ</span>
+        <button id="themeToggle" class="icon-btn" title="Сменить тему" aria-label="Сменить тему">
           <span id="themeIcon">🌙</span>
         </button>
       </div>
-      <h1>Мои работы</h1>
-      <p class="subtitle">Материалы по предметам <strong>МДК 06.03</strong> и <strong>МДК 06.02</strong></p>
-      <div class="stats" id="stats"></div>
     </div>
   </header>
 
   <main class="container">
-    <div class="toolbar">
+    <!-- Заголовок-герой -->
+    <section class="hero">
+      <div class="hero-eyebrow">Каталог документов</div>
+      <h1>Работы по предметам<br><span class="muted">МДК 06.03 и МДК 06.02</span></h1>
+      <p class="hero-desc">Быстрый поиск и фильтрация по разделам. Нажмите на карточку, чтобы открыть документ.</p>
+    </section>
+
+    <!-- Панель управления -->
+    <section class="toolbar" aria-label="Фильтры">
       <div class="tabs" id="tabs"></div>
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <input type="search" id="search" class="search" placeholder="Поиск работы…" autocomplete="off">
+
+      <div class="toolbar-right">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input type="search" id="search" class="search" placeholder="Поиск работ…" autocomplete="off">
+          <kbd class="search-kbd">/</kbd>
+        </div>
+
+        <select id="sort" class="sort" title="Сортировка" aria-label="Сортировка">
+          <option value="default">По умолчанию</option>
+          <option value="az">Название А–Я</option>
+          <option value="za">Название Я–А</option>
+        </select>
       </div>
-    </div>
+    </section>
 
-    <div class="works" id="works"></div>
+    <!-- Сетка карточек -->
+    <section class="works" id="works"></section>
 
+    <!-- Пустое состояние -->
     <div class="empty" id="empty" hidden>
       <div class="empty-icon">🔍</div>
       <p class="empty-title">Ничего не найдено</p>
@@ -47,7 +73,10 @@
   </main>
 
   <footer class="footer">
-    <p>© <span id="year"></span> · Учебные работы</p>
+    <div class="footer-inner">
+      <span>© <span id="year"></span> · Учебные работы</span>
+      <span class="footer-hint">GitHub Pages · <span id="footerCount">0</span> файлов</span>
+    </div>
   </footer>
 
   <script src="works.js"></script>
